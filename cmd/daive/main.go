@@ -55,7 +55,13 @@ func run(args []string) error {
 	}
 }
 
+// The tag of the release this binary is from, written by scripts/build.sh.
+var release string
+
 func version() string {
+	if release != "" {
+		return release
+	}
 	if info, ok := debug.ReadBuildInfo(); ok {
 		return info.Main.Version
 	}

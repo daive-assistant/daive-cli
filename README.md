@@ -4,7 +4,34 @@ The command of [Daive](https://github.com/daive-assistant/daive), a local web ap
 
 ## Install
 
-It needs Go 1.24 or later to be built, then Node 22.18 or later, pnpm and git to make a project. macOS and Linux only.
+On macOS and Linux, Intel or ARM:
+
+```bash
+mkdir -p ~/.local/bin && curl -fsSL "https://github.com/daive-assistant/daive-cli/releases/latest/download/daive_$(uname -s)_$(uname -m).tar.gz" | tar -xz -C ~/.local/bin daive
+```
+
+`~/.local/bin` must be on the `PATH`. If `daive version` is not found, add it (`~/.bashrc` for bash), then open a new terminal:
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+```
+
+The same command updates it. To make a project, `daive` also needs Node 22.18 or later, pnpm and git.
+
+### By hand
+
+| System | Archive |
+| --- | --- |
+| macOS, Apple silicon | [daive_Darwin_arm64.tar.gz](https://github.com/daive-assistant/daive-cli/releases/latest/download/daive_Darwin_arm64.tar.gz) |
+| macOS, Intel | [daive_Darwin_x86_64.tar.gz](https://github.com/daive-assistant/daive-cli/releases/latest/download/daive_Darwin_x86_64.tar.gz) |
+| Linux, x86-64 | [daive_Linux_x86_64.tar.gz](https://github.com/daive-assistant/daive-cli/releases/latest/download/daive_Linux_x86_64.tar.gz) |
+| Linux, ARM64 | [daive_Linux_aarch64.tar.gz](https://github.com/daive-assistant/daive-cli/releases/latest/download/daive_Linux_aarch64.tar.gz) |
+
+Each [release](https://github.com/daive-assistant/daive-cli/releases) has the SHA-256 of its archives in `checksums.txt`. The binaries are not signed by Apple: macOS blocks one downloaded with a browser, not one downloaded with `curl`.
+
+### From the sources
+
+With Go 1.24 or later:
 
 ```bash
 git clone https://github.com/daive-assistant/daive-cli.git
@@ -14,7 +41,7 @@ git clone https://github.com/daive-assistant/daive-cli.git
 cd daive-cli && go install ./cmd/daive
 ```
 
-`daive` is then in `$(go env GOPATH)/bin`, which must be on the `PATH`.
+`daive` is then in `$(go env GOPATH)/bin`.
 
 ## Use
 
@@ -47,4 +74,12 @@ DAIVE_REPO=../daive go test ./internal/install -update
 
 ```bash
 gofmt -l . && go vet ./... && DAIVE_REPO=../daive go test ./...
+```
+
+## Release
+
+A tag `vX.Y.Z` pushed on `main` runs the tests, builds the binaries and publishes the release (`.github/workflows/release.yml`):
+
+```bash
+git tag v0.1.0 && git push origin v0.1.0
 ```
