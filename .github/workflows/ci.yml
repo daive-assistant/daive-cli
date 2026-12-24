@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # From v6.0.3 on, which can fetch this repository's SHA-256 object IDs.
+      - uses: actions/checkout@v7
+      # The manifests that plugins.json is written from.
+      - uses: actions/checkout@v7
+        with:
+          repository: daive-assistant/daive
+          path: .daive-repo
+          sparse-checkout: plugins
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: test -z "$(gofmt -l cmd internal)"
+      - run: go vet ./...
+      - run: go test ./...
+        env:
+          DAIVE_REPO: .daive-repo

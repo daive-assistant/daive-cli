@@ -1,0 +1,127 @@
+[
+  {
+    "id": "loops",
+    "package": "@daive/plugin-loops",
+    "name": "Loops",
+    "description": "Claude starts over until a check I chose says it is done.",
+    "category": "automations"
+  },
+  {
+    "id": "schedules",
+    "package": "@daive/plugin-schedules",
+    "name": "Schedules",
+    "description": "What runs at a time: every few minutes, every day, every week.",
+    "category": "automations"
+  },
+  {
+    "id": "scripts",
+    "package": "@daive/plugin-scripts",
+    "name": "Scripts",
+    "description": "The scripts I write: TypeScript programs that read targets, call the functions of the plugins and launch actions, launched by me or by an automation.",
+    "category": "automations"
+  },
+  {
+    "id": "workflows",
+    "package": "@daive/plugin-workflows",
+    "name": "Workflows",
+    "description": "A job done once, step by step, kept as a workflow that waits, repeats, asks me and survives a restart.",
+    "category": "automations"
+  },
+  {
+    "id": "agents",
+    "package": "@daive/plugin-agents",
+    "name": "Agents",
+    "description": "The agents I write: what each does, on what, with which tools, launched by me or by an automation.",
+    "category": "claude"
+  },
+  {
+    "id": "multiplex",
+    "package": "@daive/plugin-multiplex",
+    "name": "Multiplex",
+    "description": "Every session and run at work, on one wall.",
+    "category": "claude"
+  },
+  {
+    "id": "skills",
+    "package": "@daive/plugin-skills",
+    "name": "Skills",
+    "description": "My Claude Code skills, my workspaces' and my plugins': see them, write them, call them with / in a session, make one an agent.",
+    "category": "claude",
+    "needs": [
+      "agents"
+    ]
+  },
+  {
+    "id": "mcp-tools",
+    "package": "@daive/plugin-mcp-tools",
+    "name": "MCP Tools",
+    "description": "My scripts Claude can call during a session: I promote a script, say when to use it, and choose who has it.",
+    "category": "tooling",
+    "needs": [
+      "scripts"
+    ]
+  },
+  {
+    "id": "templates",
+    "package": "@daive/plugin-templates",
+    "name": "Templates",
+    "description": "Rich views I write in React with Claude: they take inputs, read what my scripts give, and show in a conversation or in an HTML file.",
+    "category": "tooling",
+    "needs": [
+      "scripts"
+    ]
+  },
+  {
+    "id": "vscode",
+    "package": "@daive/plugin-vscode",
+    "name": "VS Code",
+    "description": "Opens each file Claude touches in my VS Code, at the line it wrote.",
+    "category": "tooling"
+  },
+  {
+    "id": "vault",
+    "package": "@daive/plugin-vault",
+    "name": "Vault",
+    "description": "Bridges to where my secrets already are: Infisical.",
+    "category": "tooling"
+  },
+  {
+    "id": "github",
+    "package": "@daive/plugin-github",
+    "name": "GitHub",
+    "description": "My pull requests, those I review and my issues, with their stages, checks and threads, read from GitHub.",
+    "category": "work"
+  },
+  {
+    "id": "gitlab",
+    "package": "@daive/plugin-gitlab",
+    "name": "GitLab",
+    "description": "My merge requests and those I review, their stages, pipelines and threads, read from my GitLab instance.",
+    "category": "work"
+  },
+  {
+    "id": "linear",
+    "package": "@daive/plugin-linear",
+    "name": "Linear",
+    "description": "My Linear issues, sorted by what happens to them here, read with a personal API key.",
+    "category": "work"
+  },
+  {
+    "id": "notion",
+    "package": "@daive/plugin-notion",
+    "name": "Notion",
+    "description": "My Notion pages where Claude works, read and written with a personal token.",
+    "category": "work"
+  },
+  {
+    "id": "pages",
+    "package": "@daive/plugin-pages",
+    "name": "Pages",
+    "description": "My own pages: a view of mine and the script behind it, opened from the menu or from a target, made with Claude.",
+    "category": "work",
+    "needs": [
+      "scripts",
+      "templates"
+    ]
+  }
+]
