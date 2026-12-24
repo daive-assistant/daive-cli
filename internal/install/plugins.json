@@ -123,5 +123,12 @@
       "scripts",
       "templates"
     ]
+  },
+  {
+    "id": "stores",
+    "package": "@daive/plugin-stores",
+    "name": "Stores",
+    "description": "My own data: stores of items shaped by a schema of mine, which I list, filter, add, change and delete, on pages I arrange.",
+    "category": "work"
   }
 ]
